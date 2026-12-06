@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SHOPIVO — Boutique d’électronique (prototype de démonstration)</title>
+<meta name="description" content="SHOPIVO : smartphones, écouteurs, montres connectées et accessoires. Prototype e-commerce de démonstration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--bg2:#f4f5f8;--card:#fff;--ink:#0b0b0d;--mut:#5f6472;--line:#e5e7ee;--or:#ff6a00;--or2:#e85d00;--shadow:0 8px 24px rgba(11,11,13,.08);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0b0d;--bg2:#131317;--card:#17171c;--ink:#f5f5f7;--mut:#a3a8b8;--line:#2a2a32;--shadow:0 8px 24px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0b0d;--bg2:#131317;--card:#17171c;--ink:#f5f5f7;--mut:#a3a8b8;--line:#2a2a32;--shadow:0 8px 24px rgba(0,0,0,.4);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
+svg{max-width:100%}
+.wrap{width:min(1180px,94%);margin-inline:auto}
+section{padding:56px 0}
+.alt{background:var(--bg2)}
+h2{font-size:clamp(1.4rem,3.6vw,2rem);letter-spacing:-.02em;line-height:1.2}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:22px}
+.sh a{color:var(--or);font-weight:700;font-size:.9rem;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:12px;border:2px solid transparent;font-weight:700;font-size:.94rem;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.97)}
+.buy{background:var(--or);color:#fff}.buy:hover{background:var(--or2)}
+.out{border-color:var(--line);background:transparent;color:var(--ink)}.out:hover{border-color:var(--ink)}
+.blk{background:#0b0b0d;color:#fff}
+[disabled]{opacity:.45;pointer-events:none}
+.ico{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.top{background:#0b0b0d;color:#ffb27a;text-align:center;font-size:.76rem;padding:7px 10px;font-weight:600}
+/* header */
+header{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.hr{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.45rem;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--or);display:grid;place-items:center;color:#fff;font-style:normal;font-size:1.05rem}
+.logo b{color:var(--or)}
+nav{display:flex;gap:22px;margin-left:12px}
+nav a{font-weight:600;font-size:.92rem;color:var(--mut)}nav a:hover{color:var(--ink)}
+.sf{flex:1;min-width:220px;display:flex;align-items:center;gap:8px;background:var(--bg2);border:1.5px solid var(--line);border-radius:12px;padding:0 12px}
+.sf:focus-within{border-color:var(--or)}
+.sf input{flex:1;border:0;background:none;color:var(--ink);font:inherit;font-size:1rem;padding:11px 0;outline:none;min-width:0}
+.ib{position:relative;background:none;border:0;color:var(--ink);padding:8px}
+.cnt{position:absolute;top:0;right:-2px;min-width:20px;height:20px;border-radius:10px;background:var(--or);color:#fff;font-size:.72rem;font-weight:800;display:grid;place-items:center;padding:0 5px}
+.bg{display:none}
+/* hero */
+.hero{background:radial-gradient(700px 420px at 80% 30%,rgba(255,106,0,.35),transparent 60%),#0b0b0d;color:#fff;padding:56px 0 48px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.tag{display:inline-block;background:rgba(255,106,0,.18);border:1px solid rgba(255,106,0,.5);color:#ffb27a;border-radius:999px;padding:5px 14px;font-size:.78rem;font-weight:700;margin-bottom:16px}
+.hero h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.08;letter-spacing:-.03em;margin-bottom:14px}
+.hero h1 span{color:var(--or)}
+.hero p{color:#b9bdca;max-width:480px;margin-bottom:26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hart{position:relative;height:340px}
+.hart svg{position:absolute;filter:drop-shadow(0 20px 30px rgba(0,0,0,.5))}
+.hart .a{height:330px;left:18%;top:0;animation:fl 6s ease-in-out infinite}
+.hart .b{height:170px;right:2%;bottom:0;animation:fl 6s 1.2s ease-in-out infinite}
+.hart .c{height:140px;left:0;bottom:6px;animation:fl 6s 2.4s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-10px)}}
+.promo{position:absolute;right:0;top:10px;background:var(--or);color:#fff;font-weight:800;border-radius:50%;width:84px;height:84px;display:grid;place-items:center;text-align:center;font-size:.8rem;line-height:1.1;transform:rotate(10deg)}
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.cat{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 8px 12px;text-align:center;font-weight:700;font-size:.9rem;transition:.2s;color:var(--ink)}
+.cat:hover,.cat.on{border-color:var(--or);transform:translateY(-3px)}
+.cat .im{height:84px;display:grid;place-items:center}
+.cat svg{height:84px}
+/* products */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);animation:up .5s both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.img{position:relative;aspect-ratio:1/1;background:radial-gradient(circle at 50% 38%,#fff,#e9ecf2);display:grid;place-items:center;cursor:pointer}
+.img svg{width:82%;height:82%}
+.bd{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.bd span{font-size:.68rem;font-weight:800;padding:3px 9px;border-radius:999px;background:#0b0b0d;color:#fff}
+.bd .pr{background:var(--or)}
+.pb{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pb small{color:var(--mut);font-size:.76rem;font-weight:600}
+.pb h3{font-size:.98rem;line-height:1.3}
+.pri{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.pri b{font-size:1.08rem;color:var(--ink)}
+.pri s{color:var(--mut);font-size:.82rem}
+.pb .btn{padding:10px 12px;font-size:.86rem;width:100%}
+.act{display:grid;gap:8px;margin-top:auto}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:16px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;font-size:.86rem;white-space:nowrap}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* info */
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.box h3{margin-bottom:8px}.box p,.box li{color:var(--mut);font-size:.94rem}.box ul{padding-left:18px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--mut);margin-top:8px;font-size:.94rem}
+.faqc{max-width:760px}
+/* footer */
+footer{background:#0b0b0d;color:#a9aebe;padding:48px 0 calc(24px + env(safe-area-inset-bottom,0px))}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;margin-bottom:26px}
+footer h4{color:#fff;margin-bottom:10px;font-size:.95rem}
+footer li{list-style:none;margin-bottom:7px;font-size:.9rem}footer a:hover{color:#fff}
+.soc{display:flex;gap:10px;margin-top:14px}
+.soc a{width:40px;height:40px;border:1px solid #333;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:.8rem}
+.soc a:hover{background:var(--or);border-color:var(--or)}
+.mini{border-top:1px solid #23232a;padding-top:18px;font-size:.76rem;line-height:1.6}
+.mini em{display:block;margin-top:8px;opacity:.7;font-style:normal}
+/* overlay / drawer / modal */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
+.ov.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);z-index:70;transform:translateX(105%);transition:transform .3s;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.x{background:var(--bg2);border:0;color:var(--ink);width:38px;height:38px;border-radius:50%;font-size:1rem}
+.pane{flex:1;display:flex;flex-direction:column;min-height:0}
+.pane[hidden]{display:none}
+.items{flex:1;overflow-y:auto;padding:12px 20px}
+.it{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.it .t{width:64px;height:64px;border-radius:12px;background:#eceef3;display:grid;place-items:center}.it .t svg{width:52px;height:52px}
+.it h4{font-size:.9rem;line-height:1.3}.it small{color:var(--mut)}
+.q{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;margin-top:6px}
+.q button{width:32px;height:32px;border:0;background:none;color:var(--ink);font-size:1.1rem;font-weight:700}
+.q span{min-width:28px;text-align:center;font-weight:700;font-size:.92rem}
+.rm{background:none;border:0;color:#e5484d;font-size:.78rem;font-weight:700;padding:4px}
+.df{padding:16px 20px calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:grid;gap:10px}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:1.1rem}
+.note{font-size:.76rem;color:var(--mut)}
+.co{flex:1;overflow-y:auto;padding:16px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.f{margin-bottom:12px}.f label{display:block;font-weight:700;font-size:.84rem;margin-bottom:5px}
+.f input,.f textarea{width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:1rem}
+.f input:focus,.f textarea:focus{outline:none;border-color:var(--or)}
+.er{display:none;color:#e5484d;font-size:.78rem;margin-top:3px}.f.bad .er{display:block}.f.bad input,.f.bad textarea{border-color:#e5484d}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pay{display:grid;gap:8px;margin:6px 0 14px}
+.pay label{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font-size:.88rem;font-weight:600;cursor:pointer}
+.pay input{accent-color:var(--or)}
+.sum{background:var(--bg2);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:.86rem}
+.sum div{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
+.wa{background:#25d366;color:#06310f}
+.res{display:none;margin-top:14px;border:1.5px solid #25d366;border-radius:12px;padding:14px;font-size:.84rem}
+.res.on{display:block}
+.res pre{white-space:pre-wrap;font-family:inherit;background:var(--bg2);padding:10px;border-radius:8px;margin:8px 0;max-height:180px;overflow:auto}
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center;padding:0}
+.modal.on{display:flex}
+.mp{background:var(--bg);width:min(900px,100%);max-height:94svh;overflow-y:auto;border-radius:22px 22px 0 0;display:grid;grid-template-columns:1fr 1fr;position:relative;animation:up .3s}
+.mp .img{border-radius:22px 0 0 0;aspect-ratio:auto;min-height:360px;cursor:default}
+.md{padding:26px 26px calc(26px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px}
+.md h2{font-size:1.5rem}.md ul{padding-left:18px;color:var(--mut);font-size:.92rem}
+.mp .x{position:absolute;right:12px;top:12px;z-index:2}
+.stk{font-size:.8rem;color:#16a34a;font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:#fff;color:#0b0b0d;padding:12px 20px;border-radius:999px;font-weight:700;font-size:.88rem;box-shadow:0 10px 30px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:.3s;z-index:99;max-width:92%;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}.cats{grid-template-columns:repeat(3,1fr)}.hero .wrap,.g3,.fg{grid-template-columns:1fr}.hart{height:300px;max-width:420px}}
+@media (max-width:760px){
+ section{padding:40px 0}
+ .bg{display:block}
+ nav{display:none;order:9;width:100%;flex-direction:column;gap:0;margin:0}
+ nav.on{display:flex}
+ nav a{padding:12px 0;border-top:1px solid var(--line);font-size:1rem}
+ .logo{font-size:1.25rem}
+ .hr{gap:8px}
+ .sf{order:5;flex:1 1 100%}
+ .ib.cart{margin-left:auto}
+ .grid{gap:12px}
+ .pb{padding:10px}.pb h3{font-size:.88rem}.pri b{font-size:.96rem}
+ .cats{grid-template-columns:repeat(2,1fr)}
+ .mp{grid-template-columns:1fr}.mp .img{border-radius:22px 22px 0 0;min-height:240px;aspect-ratio:1/.8}
+ .cta .btn{flex:1 1 100%}
+ .r2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="top">Prototype fictif : produits, prix, stocks et informations commerciales sont des exemples de démonstration.</div>
+<header>
+ <div class="wrap hr">
+  <button class="ib bg" id="bg" aria-label="Menu" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a href="#accueil" class="logo"><i>S</i>SHOPI<b>VO</b></a>
+  <nav id="nav"><a href="#accueil">Accueil</a><a href="#boutique">Boutique</a><a href="#promotions">Promotions</a><a href="#infos">Infos</a><a href="#contact">Contact</a></nav>
+  <form class="sf" id="sf" role="search"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Rechercher un produit…" aria-label="Rechercher un produit" autocomplete="off"></form>
+  <button class="ib cart" id="cb" aria-label="Ouvrir le panier"><svg class="ico" viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 11h10.6l2-8H7"/><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg><span class="cnt" id="cc">0</span></button>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="accueil">
+ <div class="wrap">
+  <div>
+   <span class="tag">Nouvelle collection high-tech</span>
+   <h1>L’électronique qui <span>change votre quotidien</span></h1>
+   <p>Smartphones, écouteurs, montres connectées et accessoires sélectionnés pour vous, à des prix imbattables.</p>
+   <div class="cta"><a href="#boutique" class="btn buy">Découvrir la boutique</a><a href="#promotions" class="btn out" style="color:#fff;border-color:#444">Voir les promotions</a></div>
+  </div>
+  <div class="hart" id="hart"></div>
+ </div>
+</section>
+
+<section id="categories"><div class="wrap"><div class="sh"><h2>Nos catégories</h2></div><div class="cats" id="cats"></div></div></section>
+<section class="alt" id="populaires"><div class="wrap"><div class="sh"><h2>Produits populaires</h2><a href="#boutique">Tout voir</a></div><div class="grid" id="g-pop"></div></div></section>
+<section id="nouveautes"><div class="wrap"><div class="sh"><h2>Nouveautés</h2><a href="#boutique">Tout voir</a></div><div class="grid" id="g-new"></div></div></section>
+<section class="alt" id="promotions"><div class="wrap"><div class="sh"><h2>Promotions</h2><a href="#boutique">Tout voir</a></div><div class="grid" id="g-promo"></div></div></section>
+
+<section id="boutique"><div class="wrap">
+ <div class="sh"><h2>Catalogue complet</h2><span class="note" id="rc"></span></div>
+ <div class="chips" id="chips"></div>
+ <div class="grid" id="g-all"></div>
+</div></section>
+
+<section class="alt" id="infos"><div class="wrap">
+ <div class="sh"><h2>Informations pratiques</h2></div>
+ <div class="g3">
+  <div class="box"><h3>À propos de SHOPIVO</h3><p>SHOPIVO est une boutique imaginaire d’électronique et d’accessoires, créée pour montrer ce qu’une vraie boutique en ligne peut offrir : catalogue clair, panier simple et commande en quelques secondes.</p></div>
+  <div class="box"><h3>Livraison (fictive)</h3><ul><li>Livraison en ville : 24 à 48 h</li><li>Frais indicatifs : 1 500 FCFA</li><li>Gratuite dès 50 000 FCFA d’achats</li><li>Paiement à la livraison possible</li></ul></div>
+  <div class="box"><h3>Retours (illustratif)</h3><ul><li>Retour sous 7 jours</li><li>Produit non utilisé, dans son emballage</li><li>Échange ou remboursement selon le cas</li></ul></div>
+ </div>
+</div></section>
+
+<section id="faq"><div class="wrap faqc">
+ <div class="sh"><h2>Questions fréquentes</h2></div>
+ <details><summary>Comment passer commande ?</summary><p>Ajoutez vos produits au panier, cliquez sur « Passer la commande », remplissez vos informations puis validez : un message WhatsApp prêt à envoyer est préparé.</p></details>
+ <details><summary>Le paiement est-il réel dans cette démonstration ?</summary><p>Non. Aucun paiement n’est effectué et aucune donnée bancaire n’est collectée. Les modes de paiement sont purement illustratifs.</p></details>
+ <details><summary>Les produits et les stocks sont-ils réels ?</summary><p>Non, tout est fictif. Dans une vraie boutique, ils seraient gérés depuis une base de données et un tableau de bord.</p></details>
+ <details><summary>Mon panier est-il conservé ?</summary><p>Oui, il est enregistré dans votre navigateur et retrouvé à votre prochaine visite sur le même appareil.</p></details>
+</div></section>
+
+<section class="alt" id="contact"><div class="wrap">
+ <div class="sh"><h2>Contact</h2></div>
+ <div class="g3">
+  <div class="box"><h3>E-mail</h3><p>contact@exemple-shopivo.test<br><small>(coordonnée fictive)</small></p></div>
+  <div class="box"><h3>Téléphone</h3><p>+000 00 00 00 00<br><small>(numéro fictif)</small></p></div>
+  <div class="box"><h3>WhatsApp</h3><p style="margin-bottom:12px">Une question avant d’acheter ?</p><a class="btn wa" id="wa-c" target="_blank" rel="noopener" href="#">Écrire sur WhatsApp</a></div>
+ </div>
+</div></section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="fg">
+   <div><a href="#accueil" class="logo" style="color:#fff"><i>S</i>SHOPI<b>VO</b></a><p style="margin-top:10px;font-size:.9rem;max-width:300px">Smartphones, audio, montres connectées et accessoires.</p>
+    <div class="soc"><a href="#" data-demo aria-label="Facebook">f</a><a href="#" data-demo aria-label="Instagram">ig</a><a href="#" data-demo aria-label="TikTok">tk</a><a href="#" data-demo aria-label="YouTube">yt</a></div></div>
+   <div><h4>Navigation</h4><ul><li><a href="#boutique">Boutique</a></li><li><a href="#promotions">Promotions</a></li><li><a href="#infos">Livraison et retours</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+   <div><h4>Coordonnées fictives</h4><ul><li>contact@exemple-shopivo.test</li><li>+000 00 00 00 00</li><li>Adresse fictive, ville fictive</li></ul></div>
+  </div>
+  <div class="mini">© SHOPIVO — boutique fictive. Aucune vente réelle n’est réalisée sur ce site.<em>Prototype e-commerce de démonstration — MIRADOR GLOBAL INVESTISSEMENTS</em></div>
+ </div>
+</footer>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="dr" aria-label="Panier">
+ <div class="dh"><h2 id="dt">Votre panier</h2><button class="x" data-close aria-label="Fermer">✕</button></div>
+ <div class="pane" id="p-cart">
+  <div class="items" id="items"></div>
+  <div class="df"><div class="tot"><span>Total</span><span id="tot">0 FCFA</span></div><span class="note">Hors frais de livraison (indicatifs, voir Informations).</span>
+   <button class="btn buy" id="go" disabled>Passer la commande</button><button class="btn out" id="clr" disabled>Vider le panier</button></div>
+ </div>
+ <div class="pane" id="p-co" hidden>
+  <form class="co" id="form" novalidate>
+   <button type="button" class="rm" id="back" style="margin-bottom:10px;font-size:.88rem;color:var(--or)">← Retour au panier</button>
+   <div class="r2"><div class="f"><label for="pr">Prénom</label><input id="pr" autocomplete="given-name" required><div class="er">Prénom requis.</div></div>
+   <div class="f"><label for="nm">Nom</label><input id="nm" autocomplete="family-name" required><div class="er">Nom requis.</div></div></div>
+   <div class="f"><label for="tl">Téléphone</label><input id="tl" type="tel" inputmode="tel" autocomplete="tel" required><div class="er">Numéro invalide (8 chiffres minimum).</div></div>
+   <div class="f"><label for="vl">Ville</label><input id="vl" autocomplete="address-level2" required><div class="er">Ville requise.</div></div>
+   <div class="f"><label for="ad">Adresse de livraison</label><textarea id="ad" rows="2" required></textarea><div class="er">Adresse requise.</div></div>
+   <label style="font-weight:700;font-size:.84rem">Mode de paiement (illustratif)</label>
+   <div class="pay"><label><input type="radio" name="pay" value="Paiement à la livraison" checked> Paiement à la livraison</label><label><input type="radio" name="pay" value="Mobile Money (illustratif)"> Mobile Money (illustratif)</label><label><input type="radio" name="pay" value="Carte bancaire (illustratif)"> Carte bancaire (illustratif)</label></div>
+   <div class="sum" id="sum"></div>
+   <p class="note" style="margin-bottom:12px">Aucun paiement n’est effectué et aucune donnée bancaire n’est demandée.</p>
+   <button class="btn wa" type="submit" style="width:100%">Commander sur WhatsApp</button>
+   <div class="res" id="res"><strong>Message préparé</strong><pre id="msg"></pre><div style="display:grid;gap:8px"><a class="btn wa" id="wa-o" target="_blank" rel="noopener" href="#">Ouvrir WhatsApp</a><button type="button" class="btn out" id="cp">Copier le message</button></div></div>
+  </form>
+ </div>
+</aside>
+<div class="modal" id="md"><div class="ov on" data-close style="z-index:0"></div><div class="mp" id="mp" style="z-index:1"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ===== À PERSONNALISER =====
+   WA_NUMBER : numéro fictif, format international sans « + » (ex. 22670000000)
+   PRODUITS  : liste ci-dessous. Dans une version réelle, ces données viendraient d’une base
+               de données (API) ; le reste du code (affichage, panier, commande) ne change pas. */
+var WA_NUMBER="00000000000";
+var WA_INTRO="Bonjour SHOPIVO, je souhaite passer cette commande (démonstration) :";
+var CATS=[["Smartphones","phone"],["Écouteurs","headset"],["Montres","watch"],["Accessoires","bank"],["Petits équipements","speaker"]];
+var PRODUITS=[
+{id:1,n:"Nova X1 128 Go",c:"Smartphones",p:159000,o:185000,t:"phone",col:"#2563eb",pop:1,stock:12,d:"Un smartphone fluide et endurant, idéal pour le quotidien : grand écran lumineux, double capteur photo et charge rapide.",s:["Écran 6,6 pouces","128 Go de stockage, 6 Go de RAM","Batterie 5 000 mAh","Double caméra 50 Mpx"]},
+{id:2,n:"Nova Pro Max 256 Go",c:"Smartphones",p:289000,o:0,t:"phone",col:"#6d28d9",nw:1,stock:6,d:"Le modèle haut de gamme de la gamme Nova : performances maximales, photo avancée et finition premium.",s:["Écran AMOLED 6,8 pouces","256 Go de stockage, 12 Go de RAM","Triple caméra 108 Mpx","Charge rapide 67 W"]},
+{id:3,n:"AirBeat Pro",c:"Écouteurs",p:24900,o:29500,t:"buds",col:"#111827",pop:1,stock:25,d:"Écouteurs sans fil compacts, son riche et boîtier de charge pratique pour la journée entière.",s:["Bluetooth 5.3","Jusqu’à 24 h avec le boîtier","Réduction de bruit","Résistance à l’eau IPX4"]},
+{id:4,n:"Studio Casque ANC",c:"Écouteurs",p:45000,o:0,t:"headset",col:"#374151",nw:1,stock:9,d:"Casque à réduction de bruit active, confortable pour de longues écoutes en déplacement.",s:["Réduction de bruit active","Autonomie 40 h","Mode filaire et Bluetooth","Micro intégré"]},
+{id:5,n:"Sport Buds",c:"Écouteurs",p:14500,o:0,t:"buds",col:"#ef4444",stock:30,d:"Écouteurs légers et stables, conçus pour le sport et les activités en extérieur.",s:["Crochets de maintien","Autonomie 8 h","Résistants à la transpiration","Bluetooth 5.2"]},
+{id:6,n:"Pulse S Montre connectée",c:"Montres",p:29000,o:35000,t:"watch",col:"#0ea5e9",pop:1,stock:18,d:"Suivi d’activité, notifications et sommeil, dans une montre légère à l’écran lumineux.",s:["Écran 1,7 pouce","Suivi cardiaque et sommeil","Autonomie 7 jours","Étanche 5 ATM"]},
+{id:7,n:"Pulse Ultra",c:"Montres",p:62000,o:0,t:"watch",col:"#f97316",nw:1,stock:7,d:"La montre robuste pour les sportifs : GPS intégré, grand écran et batterie longue durée.",s:["GPS intégré","Écran AMOLED 1,9 pouce","Autonomie 14 jours","Plus de 100 modes sportifs"]},
+{id:8,n:"PowerBank 20 000 mAh",c:"Accessoires",p:15000,o:0,t:"bank",col:"#0f172a",pop:1,stock:40,d:"Une grande réserve d’énergie pour recharger plusieurs fois votre téléphone en déplacement.",s:["Capacité 20 000 mAh","2 sorties USB + 1 USB-C","Charge rapide 22,5 W","Indicateur LED"]},
+{id:9,n:"Chargeur rapide 65 W",c:"Accessoires",p:9500,o:12000,t:"charger",col:"#1f2937",stock:35,d:"Chargeur compact et puissant, compatible avec la plupart des smartphones et tablettes.",s:["Puissance 65 W","Port USB-C","Câble inclus","Protection surchauffe"]},
+{id:10,n:"Coque Shield",c:"Accessoires",p:5000,o:0,t:"case",col:"#f97316",nw:1,stock:50,d:"Coque antichoc fine qui protège votre téléphone sans l’alourdir.",s:["Antichoc renforcé","Bords surélevés","Finition mate","Plusieurs modèles"]},
+{id:11,n:"Mini Enceinte Bluetooth",c:"Petits équipements",p:22000,o:27000,t:"speaker",col:"#0f766e",pop:1,stock:15,d:"Petite enceinte portable au son puissant, parfaite pour la maison ou les sorties.",s:["Bluetooth 5.3","Autonomie 12 h","Résistante aux éclaboussures","Microphone intégré"]},
+{id:12,n:"Trépied LED",c:"Petits équipements",p:8500,o:0,t:"tripod",col:"#e11d48",nw:1,stock:22,d:"Trépied avec anneau lumineux pour vos photos, vidéos et appels en visioconférence.",s:["Anneau LED réglable","Hauteur ajustable","Support smartphone universel","Alimentation USB"]}
+];
+/* ===== Dessins produits (SVG intégrés, aucune image externe) ===== */
+var ART={
+phone:function(c){return '<rect x="64" y="22" width="72" height="156" rx="16" fill="#15151a"/><rect x="69" y="28" width="62" height="144" rx="12" fill="'+c+'"/><rect x="76" y="36" width="30" height="30" rx="9" fill="#ffffff44"/><circle cx="85" cy="45" r="5" fill="#15151a"/><circle cx="97" cy="57" r="5" fill="#15151a"/>'},
+buds:function(c){return '<rect x="58" y="108" width="84" height="56" rx="26" fill="#f4f4f6" stroke="#d6d6dc"/><path d="M58 130h84" stroke="#d6d6dc" stroke-width="3"/><circle cx="100" cy="130" r="4" fill="'+c+'"/><ellipse cx="76" cy="66" rx="14" ry="19" fill="'+c+'"/><rect x="72" y="76" width="8" height="28" rx="4" fill="'+c+'"/><ellipse cx="124" cy="66" rx="14" ry="19" fill="'+c+'"/><rect x="120" y="76" width="8" height="28" rx="4" fill="'+c+'"/>'},
+headset:function(c){return '<path d="M52 112a48 48 0 0 1 96 0" fill="none" stroke="#15151a" stroke-width="10" stroke-linecap="round"/><rect x="40" y="104" width="26" height="48" rx="11" fill="'+c+'"/><rect x="134" y="104" width="26" height="48" rx="11" fill="'+c+'"/>'},
+watch:function(c){return '<rect x="82" y="14" width="36" height="42" rx="8" fill="#2a2a31"/><rect x="82" y="144" width="36" height="42" rx="8" fill="#2a2a31"/><rect x="60" y="48" width="80" height="104" rx="24" fill="#15151a"/><rect x="67" y="56" width="66" height="88" rx="18" fill="'+c+'"/><text x="100" y="108" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" font-family="sans-serif">10:09</text>'},
+bank:function(c){return '<rect x="56" y="34" width="88" height="132" rx="16" fill="'+c+'"/><rect x="68" y="50" width="64" height="8" rx="4" fill="#ffffff66"/><g fill="#ff6a00"><rect x="70" y="118" width="10" height="28" rx="3"/><rect x="85" y="118" width="10" height="28" rx="3"/><rect x="100" y="118" width="10" height="28" rx="3"/><rect x="115" y="118" width="10" height="28" rx="3" opacity=".35"/></g>'},
+charger:function(c){return '<rect x="62" y="40" width="76" height="84" rx="14" fill="'+c+'"/><rect x="82" y="22" width="8" height="20" rx="2" fill="#9a9aa3"/><rect x="110" y="22" width="8" height="20" rx="2" fill="#9a9aa3"/><path d="M100 124v26c0 18 24 12 24 30" fill="none" stroke="#15151a" stroke-width="6" stroke-linecap="round"/><path d="M104 60l-10 20h12l-10 22" stroke="#ff6a00" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
+case:function(c){return '<rect x="58" y="20" width="84" height="160" rx="22" fill="'+c+'"/><rect x="66" y="28" width="68" height="144" rx="16" fill="#00000026"/><rect x="70" y="34" width="34" height="34" rx="9" fill="#15151a"/><circle cx="80" cy="44" r="5" fill="#666"/><circle cx="94" cy="58" r="5" fill="#666"/>'},
+speaker:function(c){return '<rect x="40" y="62" width="120" height="78" rx="39" fill="'+c+'"/><g fill="#ffffff99"><circle cx="72" cy="104" r="4"/><circle cx="88" cy="104" r="4"/><circle cx="104" cy="104" r="4"/><circle cx="120" cy="104" r="4"/><circle cx="136" cy="104" r="4"/></g><circle cx="100" cy="80" r="4" fill="#ff6a00"/>'},
+tripod:function(c){return '<circle cx="100" cy="64" r="38" fill="none" stroke="'+c+'" stroke-width="12"/><circle cx="100" cy="64" r="22" fill="#ffffff55"/><path d="M100 104v34M100 138l-34 44M100 138l34 44M100 138v44" stroke="#15151a" stroke-width="6" stroke-linecap="round"/>'}
+};
+function art(t,c,cls){return '<svg viewBox="0 0 200 200" class="'+(cls||"")+'" aria-hidden="true"><ellipse cx="100" cy="188" rx="46" ry="6" fill="#0000001f"/>'+ART[t](c)+'</svg>'}
+/* ===== Utilitaires ===== */
+var $=function(s){return document.querySelector(s)};
+var money=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" FCFA"};
+var byId=function(id){return PRODUITS.filter(function(p){return p.id===+id})[0]};
+var toastT;function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on")},2600)}
+/* ===== Panier (conservé dans le navigateur) ===== */
+var cart={};
+try{cart=JSON.parse(localStorage.getItem("shopivo_cart")||"{}")||{}}catch(e){cart={}}
+function save(){try{localStorage.setItem("shopivo_cart",JSON.stringify(cart))}catch(e){}}
+function clean(){Object.keys(cart).forEach(function(k){if(!byId(k)||!(cart[k]>0))delete cart[k]})}
+function add(id,q){var p=byId(id);if(!p)return;var n=(cart[id]||0)+q;if(n>p.stock){n=p.stock;toast("Stock maximum atteint (démo) : "+p.stock)}else toast("Ajouté au panier : "+p.n);cart[id]=n;save();renderCart()}
+function total(){return Object.keys(cart).reduce(function(s,k){return s+byId(k).p*cart[k]},0)}
+function count(){return Object.keys(cart).reduce(function(s,k){return s+cart[k]},0)}
+function renderCart(){
+ clean();var ks=Object.keys(cart);$("#cc").textContent=count();$("#tot").textContent=money(total());
+ $("#go").disabled=$("#clr").disabled=!ks.length;
+ $("#items").innerHTML=ks.length?ks.map(function(k){var p=byId(k);return '<div class="it"><div class="t">'+art(p.t,p.col)+'</div><div><h4>'+p.n+'</h4><small>'+money(p.p)+'</small><div class="q"><button data-q="-1" data-id="'+k+'" aria-label="Diminuer">−</button><span>'+cart[k]+'</span><button data-q="1" data-id="'+k+'" aria-label="Augmenter">+</button></div></div><div style="text-align:right"><b style="font-size:.9rem">'+money(p.p*cart[k])+'</b><br><button class="rm" data-rm="'+k+'">Supprimer</button></div></div>'}).join(""):'<p class="note" style="text-align:center;padding:40px 0;font-size:.95rem">Votre panier est vide.<br>Ajoutez des produits depuis la boutique.</p>';
+ $("#sum").innerHTML=ks.map(function(k){return '<div><span>'+cart[k]+' × '+byId(k).n+'</span><span>'+money(byId(k).p*cart[k])+'</span></div>'}).join("")+'<div style="border-top:1px solid var(--line);margin-top:6px;padding-top:6px"><b>Total</b><b>'+money(total())+'</b></div>';
+}
+/* ===== Affichage produits ===== */
+function card(p,i){return '<article class="pc" style="animation-delay:'+(i*60)+'ms"><div class="img" data-view="'+p.id+'">'+art(p.t,p.col)+'<div class="bd">'+(p.o?'<span class="pr">-'+Math.round((1-p.p/p.o)*100)+' %</span>':'')+(p.nw?'<span>Nouveau</span>':'')+'</div></div><div class="pb"><small>'+p.c+'</small><h3>'+p.n+'</h3><div class="pri"><b>'+money(p.p)+'</b>'+(p.o?'<s>'+money(p.o)+'</s>':'')+'</div><div class="act"><button class="btn buy" data-add="'+p.id+'">Ajouter au panier</button><button class="btn out" data-view="'+p.id+'">Voir le produit</button></div></div></article>'}
+function fill(sel,list){$(sel).innerHTML=list.map(card).join("")}
+var st={cat:"Tous",q:""};
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function catalog(){
+ var q=norm(st.q.trim());
+ var l=PRODUITS.filter(function(p){return(st.cat==="Tous"||p.c===st.cat)&&(!q||norm(p.n+" "+p.c+" "+p.d).indexOf(q)>-1)});
+ $("#g-all").innerHTML=l.length?l.map(card).join(""):'<div class="empty">Aucun produit ne correspond à votre recherche.</div>';
+ $("#rc").textContent=l.length+" produit"+(l.length>1?"s":"");
+ document.querySelectorAll("[data-chip]").forEach(function(b){b.classList.toggle("on",b.dataset.chip===st.cat)});
+ document.querySelectorAll("[data-cat]").forEach(function(b){b.classList.toggle("on",b.dataset.cat===st.cat)});
+}
+$("#chips").innerHTML=["Tous"].concat(CATS.map(function(c){return c[0]})).map(function(c){return '<button class="chip" data-chip="'+c+'">'+c+'</button>'}).join("");
+$("#cats").innerHTML=CATS.map(function(c){var p=PRODUITS.filter(function(x){return x.c===c[0]})[0];return '<button class="cat" data-cat="'+c[0]+'"><div class="im">'+art(c[1],p?p.col:"#111")+'</div>'+c[0]+'</button>'}).join("");
+$("#hart").innerHTML='<span class="promo">Jusqu’à<br>-20 %</span>'+art("phone","#ff6a00","a")+art("watch","#0ea5e9","b")+art("buds","#e5e7eb","c");
+fill("#g-pop",PRODUITS.filter(function(p){return p.pop}).slice(0,4));
+fill("#g-new",PRODUITS.filter(function(p){return p.nw}).slice(0,4));
+fill("#g-promo",PRODUITS.filter(function(p){return p.o}).slice(0,4));
+/* ===== Fiche produit ===== */
+var mq=1,mid=0;
+function openP(id){var p=byId(id);if(!p)return;mid=p.id;mq=1;
+ $("#mp").innerHTML='<button class="x" data-close aria-label="Fermer">✕</button><div class="img">'+art(p.t,p.col)+'<div class="bd">'+(p.o?'<span class="pr">PROMO</span>':'')+(p.nw?'<span>Nouveau</span>':'')+'</div></div><div class="md"><small class="note">'+p.c+'</small><h2>'+p.n+'</h2><div class="pri"><b style="font-size:1.5rem">'+money(p.p)+'</b>'+(p.o?'<s>'+money(p.o)+'</s>':'')+'</div><p style="color:var(--mut)">'+p.d+'</p><strong>Caractéristiques</strong><ul>'+p.s.map(function(s){return'<li>'+s+'</li>'}).join("")+'</ul><span class="stk">En stock : '+p.stock+' (stock fictif)</span><div style="display:flex;gap:12px;align-items:center;margin-top:6px"><div class="q"><button data-mq="-1" aria-label="Diminuer">−</button><span id="mq">1</span><button data-mq="1" aria-label="Augmenter">+</button></div><button class="btn buy" style="flex:1" data-madd>Ajouter au panier</button></div></div>';
+ $("#md").classList.add("on");lock()}
+function lock(){document.body.style.overflow=($("#md").classList.contains("on")||$("#dr").classList.contains("on"))?"hidden":""}
+/* ===== Tiroir panier et commande ===== */
+function pane(n){$("#p-cart").hidden=n!=="cart";$("#p-co").hidden=n!=="co";$("#dt").textContent=n==="cart"?"Votre panier":"Commande"}
+function openD(){pane("cart");$("#dr").classList.add("on");$("#ov").classList.add("on");lock()}
+function closeAll(){$("#dr").classList.remove("on");$("#ov").classList.remove("on");$("#md").classList.remove("on");lock()}
+/* ===== Événements ===== */
+document.addEventListener("click",function(e){
+ var t=e.target.closest("button,a,[data-view]");if(!t)return;var d=t.dataset;
+ if(d.add){add(d.add,1);return}
+ if(d.view){openP(d.view);return}
+ if(d.chip||d.cat){st.cat=d.chip||d.cat;catalog();if(d.cat)$("#boutique").scrollIntoView({behavior:"smooth"});return}
+ if(d.q){var k=d.id,n=(cart[k]||0)+ +d.q;if(n<1)delete cart[k];else if(n<=byId(k).stock)cart[k]=n;else toast("Stock maximum atteint (démo)");save();renderCart();return}
+ if(d.rm){delete cart[d.rm];save();renderCart();return}
+ if(d.mq){var p=byId(mid);mq=Math.max(1,Math.min(p.stock,mq+ +d.mq));$("#mq").textContent=mq;return}
+ if(d.madd!==undefined){add(mid,mq);closeAll();openD();return}
+ if(d.close!==undefined){closeAll();return}
+ if(d.demo!==undefined){e.preventDefault();toast("Lien de démonstration : à remplacer par le vrai profil.")}
+});
+$("#ov").addEventListener("click",closeAll);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll()});
+$("#cb").addEventListener("click",openD);
+$("#go").addEventListener("click",function(){$("#res").classList.remove("on");pane("co")});
+$("#back").addEventListener("click",function(){pane("cart")});
+$("#clr").addEventListener("click",function(){cart={};save();renderCart()});
+$("#bg").addEventListener("click",function(){var o=$("#nav").classList.toggle("on");$("#bg").setAttribute("aria-expanded",String(o))});
+$("#nav").addEventListener("click",function(e){if(e.target.tagName==="A")$("#nav").classList.remove("on")});
+var q=$("#q");
+q.addEventListener("input",function(){st.q=q.value;catalog();if($("#boutique").getBoundingClientRect().top>innerHeight*.6)$("#boutique").scrollIntoView({behavior:"smooth"})});
+$("#sf").addEventListener("submit",function(e){e.preventDefault();q.blur();$("#boutique").scrollIntoView({behavior:"smooth"})});
+/* ===== WhatsApp ===== */
+function waLink(text){return"https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(text)}
+function guard(e){if(/^0+$/.test(WA_NUMBER)){e.preventDefault();toast("Numéro fictif : remplacez WA_NUMBER dans le code.")}}
+$("#wa-c").href=waLink("Bonjour SHOPIVO, j’ai une question avant d’acheter.");
+["#wa-c","#wa-o"].forEach(function(s){$(s).addEventListener("click",guard)});
+function ok(el){var v=el.value.trim(),r=el.id==="tl"?v.replace(/\D/g,"").length>=8:v.length>=2;el.closest(".f").classList.toggle("bad",!r);return r}
+["#pr","#nm","#tl","#vl","#ad"].forEach(function(s){$(s).addEventListener("blur",function(){ok(this)})});
+$("#form").addEventListener("submit",function(e){e.preventDefault();
+ if(!count()){toast("Votre panier est vide.");return}
+ var all=true,first=null;["#pr","#nm","#tl","#vl","#ad"].forEach(function(s){if(!ok($(s))){all=false;if(!first)first=$(s)}});
+ if(!all){first.focus();return}
+ var lines=Object.keys(cart).map(function(k){var p=byId(k);return"- "+cart[k]+" × "+p.n+" : "+money(p.p*cart[k])});
+ var pay=document.querySelector('input[name="pay"]:checked').value;
+ var m=WA_INTRO+"\n\n"+lines.join("\n")+"\n\nTotal : "+money(total())+"\n\nClient : "+$("#pr").value.trim()+" "+$("#nm").value.trim()+"\nTéléphone : "+$("#tl").value.trim()+"\nVille : "+$("#vl").value.trim()+"\nAdresse : "+$("#ad").value.trim()+"\nPaiement : "+pay;
+ $("#msg").textContent=m;$("#wa-o").href=waLink(m);$("#res").classList.add("on");$("#res").scrollIntoView({behavior:"smooth",block:"nearest"})});
+$("#cp").addEventListener("click",function(){var t=$("#msg").textContent;if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast("Message copié")},function(){toast("Copie impossible : sélectionnez le texte")});else toast("Copie impossible : sélectionnez le texte")});
+catalog();renderCart();
+</script>
+</body>
+</html>
